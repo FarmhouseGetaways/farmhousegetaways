@@ -161,13 +161,86 @@
 # old URL kept alive after the Weddings page was renamed
 [[redirects]]
   from = "/events.html"
-  to = "/wedding-groups.html"
+  to = "/wedding-groups"
   status = 301
 
 [[redirects]]
   from = "/events"
   to = "/wedding-groups"
   status = 301
+
+# ============================================================================
+#  Extensionless canonicals
+#
+#  Public marketing pages now canonicalize without the .html suffix, matching
+#  sitemap.xml. Pretty URLs already serve /red-barn-ranch from
+#  red-barn-ranch.html as a rewrite (not a redirect). These rules 301 the
+#  .html form to the extensionless form. force = true is required: without it
+#  Netlify would serve the real .html file and ignore the rule (shadowing).
+#
+#  Do not use a catch-all /*.html here. That would 301 /404.html, /edit.html,
+#  /kpi.html, and microsite paths such as /thebarn/index.html.
+#  /events.html is handled above and points at /wedding-groups, not /events.
+# ============================================================================
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/red-barn-ranch.html"
+  to = "/red-barn-ranch"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mountain-retreat.html"
+  to = "/mountain-retreat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wedding-groups.html"
+  to = "/wedding-groups"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-both.html"
+  to = "/book-both"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/our-story.html"
+  to = "/our-story"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ramona.html"
+  to = "/ramona"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ramona-farmstand-map.html"
+  to = "/ramona-farmstand-map"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thanks.html"
+  to = "/thanks"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thanks-list.html"
+  to = "/thanks-list"
+  status = 301
+  force = true
 
 
 # ============================================================================
@@ -179,12 +252,12 @@
 # ============================================================================
 [[redirects]]
   from = "/rbr"
-  to = "/red-barn-ranch.html"
+  to = "/red-barn-ranch"
   status = 301
 
 [[redirects]]
   from = "/mr"
-  to = "/mountain-retreat.html"
+  to = "/mountain-retreat"
   status = 301
 
 # Industrial Mini Mansion — the tiny home. It had a page of its own on the old
@@ -193,14 +266,14 @@
 
 [[redirects]]
   from = "/weddings"
-  to = "/wedding-groups.html"
+  to = "/wedding-groups"
   status = 301
 
 # The old site already ranked a farmstand map page at /map. Sending it to the
 # new page hands that ranking over instead of throwing it away.
 [[redirects]]
   from = "/map"
-  to = "/ramona-farmstand-map.html"
+  to = "/ramona-farmstand-map"
   status = 301
 
 [[redirects]]
