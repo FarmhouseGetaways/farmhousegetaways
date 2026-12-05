@@ -259,39 +259,40 @@ section { scroll-margin-top: 1rem; }
 .copy { margin-top: 2.5rem; font-size: .8rem; opacity: .6; }
 @media (min-width: 48rem) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
 
-/* Bigfoot peeks in from an edge. Off the document flow, and off the
-   header. Reduced motion removes him entirely. */
+/* Bigfoot peeks in from an edge. The slide transform is set from the
+   script as a plain translate, not a CSS variable: Safari drops the
+   transition when var() sits inside translate3d. Reduced motion keeps
+   him, and only fades his opacity. */
 .bf-peek {
   position: fixed;
   z-index: 30;
   left: -40vw;
   top: 70vh;
-  width: 70px;
-  height: 84px;
+  width: 93px;
+  height: 110px;
   margin: 0;
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(var(--bf-hide-x, -120%), var(--bf-hide-y, 0px), 0);
-  will-change: transform;
+  transform: translate3d(-120%, 0, 0);
 }
 .bf-peek .bf-tilt { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 72%; pointer-events: none; }
 .bf-peek.bf-in .bf-tilt { pointer-events: auto; }
 .bf-lid { transform-box: fill-box; transform-origin: center top; transform: scaleY(0.06); }
 .bf-peek.bf-go { transition: transform .6s cubic-bezier(.22,.7,.2,1), opacity .45s ease; }
-.bf-peek.bf-in {
-  opacity: 1;
-  transform: translate3d(var(--bf-show-x, -32%), var(--bf-show-y, 0px), 0) rotate(var(--bf-rot, 0deg));
-}
+.bf-peek.bf-in { opacity: 1; }
 .bf-peek.bf-hold .bf-tilt { animation: bf-tilt 1.7s ease-in-out; }
 .bf-peek.bf-hold .bf-lid { animation: bf-blink .42s ease .45s 1; }
 .bf-peek.bf-out {
   opacity: 0;
-  pointer-events: none;
-  transform: translate3d(var(--bf-hide-x, -120%), var(--bf-hide-y, 0px), 0);
   transition-duration: .5s, .4s;
 }
 .bf-peek.bf-out .bf-tilt { pointer-events: none; }
 .bf-peek.bf-fast.bf-out { transition-duration: .2s, .16s; }
+.bf-peek.bf-calm.bf-go,
+.bf-peek.bf-calm.bf-out,
+.bf-peek.bf-calm.bf-fast.bf-out { transition: opacity .4s ease; }
+.bf-peek.bf-calm.bf-hold .bf-tilt,
+.bf-peek.bf-calm.bf-hold .bf-lid { animation: none; }
 @keyframes bf-tilt {
   0%, 100% { transform: rotate(0deg); }
   45% { transform: rotate(var(--bf-tilt, 6deg)); }
@@ -302,7 +303,4 @@ section { scroll-margin-top: 1rem; }
 }
 @media (min-width: 48rem) {
   .bf-peek { width: 104px; height: 124px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bf-peek { display: none !important; }
 }
