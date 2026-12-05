@@ -1334,3 +1334,93 @@ a { color: inherit; }
 @media (hover: hover) { .xp-tile:hover img { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .xp-tile img { transition: none; } }
 @media (max-width: 47rem) { .xp-tiles { grid-template-columns: repeat(2, 1fr); gap: .7rem; } .xp-tile span { font-size: .82rem; } }
+
+/* ---------- bedrooms, both houses ----------
+   Facts live in data/bedrooms.js. These rules only draw the section. */
+.rooms-jump { margin: 1.15rem 0 0; }
+.rooms-jump a {
+  font-size: .76rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; text-decoration: none;
+  border-bottom: 1px solid var(--blush); padding-bottom: .12rem;
+}
+.rooms-jump a:hover { color: var(--sage-deep); }
+.rooms-follow { margin-top: clamp(2.25rem, 5vw, 3.75rem); }
+.rooms-note { margin-top: 1.35rem; }
+
+.floorplan { margin: 0 0 1.35rem; min-width: 0; max-width: 100%; }
+.floorplan-scroll {
+  width: 100%; min-width: 0; max-width: 100%;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  background: #fff; border: 1px solid var(--sage-line); border-radius: var(--radius);
+}
+.floorplan-scroll img {
+  display: block; width: 100%; max-width: none; height: auto;
+  border: 0; border-radius: 0; background: #fff;
+}
+@media (max-width: 60rem) {
+  /* On a phone the whole plan at page width shrinks the room labels
+     past reading. Keep them at a size you can actually read, and let
+     the plan slide sideways inside its frame instead of widening the page. */
+  .floorplan-scroll img { min-width: 1480px; }
+}
+.floorplan .frame {
+  width: 100%;
+  border: 1px solid var(--sage-line);
+  border-radius: var(--radius);
+  aspect-ratio: 2 / 1;
+}
+.floorplan figcaption {
+  font-size: .95rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+  color: var(--plum-soft); margin-top: .75rem; line-height: 1.55;
+}
+.floorplan figcaption a { font-weight: 700; text-underline-offset: 3px; }
+
+.bedroom-nav {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin: 0 0 1.15rem;
+}
+.bedroom-nav a {
+  text-decoration: none; white-space: nowrap;
+  font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--sage-line); border-radius: 999px;
+  padding: .5rem .85rem; background: #fff; color: var(--plum);
+}
+.bedroom-nav a:hover { background: var(--sage-pale); border-color: var(--sage); }
+
+.bedrooms { display: grid; gap: 1.15rem; }
+.bedrooms > * { min-width: 0; }
+.bedroom {
+  background: #fff; border: 1px solid var(--sage-line); border-radius: var(--radius);
+  box-shadow: 0 18px 40px -28px rgba(69,57,64,.4);
+  overflow: hidden; min-width: 0;
+}
+.bedroom-body { padding: 1.15rem 1.25rem 1.3rem; }
+.bedroom-kicker {
+  font-size: .72rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--sage); margin: 0 0 .35rem;
+}
+.bedroom .subhead { margin: 0; }
+.bedroom-facts { list-style: none; margin: .85rem 0 0; padding: 0; }
+.bedroom-facts li {
+  padding: .45rem 0; border-top: 1px solid var(--bloom-3); font-size: .98rem;
+}
+.bedroom figure { margin: 0; }
+.bedroom .shot,
+.bedroom .frame { border-radius: 0; }
+.bedroom-lead > * { min-width: 0; }
+.bedroom .frame { border: 0; border-bottom: 1px solid var(--sage-line); }
+.bedroom-num {
+  font-family: var(--display); font-size: clamp(3.2rem, 7vw, 4.6rem);
+  line-height: 1; color: var(--sage); margin: 0;
+}
+@media (min-width: 48rem) {
+  .bedrooms { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .bedroom-lead {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1.25fr .85fr; align-items: stretch;
+  }
+  .bedroom-lead .bedroom-body {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 1.5rem 1.75rem;
+  }
+}
