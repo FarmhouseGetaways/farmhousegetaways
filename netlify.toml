@@ -105,6 +105,14 @@
   status = 404
   force = true
 
+# Bedroom facts. The pages are already rendered from this file; serving it
+# would only publish the edit notes.
+[[redirects]]
+  from = "/data/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # The handover notes. `publish = "."` was serving CLAUDE.md and EMAIL.md on the
 # open web — checked 22 Aug 2026, both returned 200. They hold no password and
 # must not, but they are working notes describing how the estate is wired, and
