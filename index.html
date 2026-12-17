@@ -76,28 +76,78 @@ src="https://www.facebook.com/tr?id=1345625557334779&ev=PageView&noscript=1"
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LodgingBusiness",
-  "name": "Farmhouse Getaways",
-  "description": "Two large group vacation rentals in Ramona, California, near San Diego: Red Barn Ranch sleeps 20 and Mountain Retreat sleeps 14. Hosted by Cory and Carissa.",
-  "url": "https://farmhousegetaways.com/",
-  "telephone": "+1-760-440-8881",
-  "email": "info@farmhousegetaways.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Ramona",
-    "addressRegion": "CA",
-    "postalCode": "92065",
-    "addressCountry": "US"
-  },
-  "amenityFeature": [
-    { "@type": "LocationFeatureSpecification", "name": "On-site farm stand", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Game hall", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Fenced pool, open year round", "value": true }
-  ],
-  "sameAs": [
-    "https://www.instagram.com/farmhousegetaways/",
-    "https://www.facebook.com/farmhousegetaways",
-    "https://www.youtube.com/@FarmstandTV"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://farmhousegetaways.com/#organization",
+      "name": "Farmhouse Getaways",
+      "url": "https://farmhousegetaways.com/",
+      "telephone": "+1-760-440-8881",
+      "email": "info@farmhousegetaways.com",
+      "sameAs": [
+        "https://www.instagram.com/farmhousegetaways/",
+        "https://www.facebook.com/farmhousegetaways",
+        "https://www.youtube.com/@FarmstandTV"
+      ]
+    },
+    {
+      "@type": "LodgingBusiness",
+      "@id": "https://farmhousegetaways.com/#business",
+      "name": "Farmhouse Getaways",
+      "description": "Two large group vacation rentals in Ramona, California, about 35 minutes from downtown San Diego: Red Barn Ranch sleeps 20 and Mountain Retreat sleeps 14, 34 across both. The houses are about three miles apart. Both are less than a mile from Mount Woodson and Potato Chip Rock. Hosted by Cory, Carissa, and Legend.",
+      "url": "https://farmhousegetaways.com/",
+      "telephone": "+1-760-440-8881",
+      "email": "info@farmhousegetaways.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ramona",
+        "addressRegion": "CA",
+        "postalCode": "92065",
+        "addressCountry": "US"
+      },
+      "image": [
+        "https://farmhousegetaways.com/images/rbr-pool-wide.jpg",
+        "https://farmhousegetaways.com/images/hero1-aerial-dusk-1920.jpg",
+        "https://farmhousegetaways.com/images/hero20-mr-aerial-dusk-1920.jpg"
+      ],
+      "parentOrganization": {
+        "@id": "https://farmhousegetaways.com/#organization"
+      },
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "On-site farm stand",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Game hall",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Fenced pool, open year round",
+          "value": true
+        }
+      ],
+      "containsPlace": [
+        {
+          "@type": "VacationRental",
+          "name": "Red Barn Ranch",
+          "url": "https://farmhousegetaways.com/red-barn-ranch"
+        },
+        {
+          "@type": "VacationRental",
+          "name": "Mountain Retreat",
+          "url": "https://farmhousegetaways.com/mountain-retreat"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/farmhousegetaways/",
+        "https://www.facebook.com/farmhousegetaways",
+        "https://www.youtube.com/@FarmstandTV"
+      ]
+    }
   ]
 }
 </script>
