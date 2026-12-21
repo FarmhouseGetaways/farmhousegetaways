@@ -134,7 +134,7 @@ section { scroll-margin-top: 1rem; }
 .shot-portrait img { aspect-ratio: 3 / 4; }
 .shot:not(.shot-tall):not(.shot-portrait):not(.shot-wide):not(.shot-small) img { aspect-ratio: 4 / 3; }
 
-/* ---------- Magic Windows ---------- */
+/* ---------- Interactive mountain windows ---------- */
 .windows { background: var(--pine); color: var(--paper); padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 8vw, 6rem); }
 .windows .section-head h2 { color: var(--paper); }
 .windows .section-head p:not(.eyebrow) { color: rgba(243,234,215,.8); }
