@@ -20,12 +20,11 @@ SITES = {
         ("Mini Barn Market", "https://minibarnmarket.com/", "https://minibarnmarket.com/images/og-mbm-card-v2.jpg", "Our honor-system farm stand at the back gate, open Sunup to Sundown."),
     ],
     "Mountain Retreat": [
+        ("The Lodge", f"{G}/thelodge/", "/thelodge/images/lodge/xp-lodge-card.jpg", "A cozy mountain-cabin farm stand on the property. Step inside and you are in another world: interactive mountain windows, a friendly Yeti who peeks in and waves, and local Ramona coffee, baked goods, and treats."),
         ("Boulder Oak Arcade", f"{G}/arcade/", f"{G}/arcade/images/og-arcade-card.jpg", "An arcade you can sit down in."),
         ("Boulder Oak Disc Golf", "https://boulderoakdiscgolf.com/", "https://boulderoakdiscgolf.com/images/og.png", "Our own three-hole course, with a leaderboard for your whole group."),
         ("Hillside Horseshoes", f"{G}/horseshoes/", f"{G}/horseshoes/images/og-horseshoes-card.jpg", "A regulation pit across the stream, with its own scoring system."),
         ("Dos Picos County Park", f"{G}/dospicos/", f"{G}/dospicos/images/og-dospicos-card.jpg", "Bordering the property, just a short walk."),
-        # The Lodge is off the experiences list for now; the /thelodge/ page itself stays up.
-        # ("The Lodge", f"{G}/thelodge/", f"{G}/thelodge/images/og-thelodge-card.jpg", "A cabin farm stand at Mountain Retreat."),
     ],
 }
 
@@ -112,7 +111,7 @@ STYLE = '''<style>
 head_end = src.index("<style>")
 head = src[:head_end]
 head = re.sub(r"<title>.*?</title>", "<title>Experience the Farmhouse Getaways Magic | Our Places Up Close | Ramona, CA</title>", head)
-head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="The barn, the pool, the bird garden, the arcade, disc golf, horseshoes, the farm stands and Dos Picos park: every corner of Red Barn Ranch and Mountain Retreat in Ramona, each with a page of its own.">', head)
+head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="The barn, the pool, the bird garden, The Lodge, the arcade, disc golf, horseshoes, the farm stands and Dos Picos park: every corner of Red Barn Ranch and Mountain Retreat in Ramona, each with a page of its own.">', head)
 head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://farmhousegetaways.com/experiences/">', head)
 head = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Experience the Farmhouse Getaways magic">', head)
 head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Every corner of Red Barn Ranch and Mountain Retreat, each with a page of its own.">', head)
