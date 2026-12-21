@@ -1,15 +1,37 @@
-/* The lantern glows on. The poster is lit at rest; this dims the lantern and
-   the windows for a moment after load and lets them fade back up. If the fade
-   never runs (a background tab, a frozen timeline), the second timer switches
-   the transition off, so the stand always ends up lit. With reduced motion
-   nothing is dimmed at all. */
+/* Gallery lightbox. Each photograph is a button; the dialog shows the full
+   JPEG, with previous and next, and Escape closes it. */
 (function () {
-  var scene = document.querySelector(".scene");
-  if (!scene) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  scene.classList.add("dim");
-  setTimeout(function () { scene.classList.remove("dim"); }, 900);
-  setTimeout(function () { scene.classList.add("settled"); }, 3200);
+  var gallery = document.querySelector("[data-gallery]");
+  var dialog = document.getElementById("lightbox");
+  if (!gallery || !dialog || typeof dialog.showModal !== "function") return;
+  var img = dialog.querySelector(".lightbox-img");
+  var prev = dialog.querySelector(".lightbox-prev");
+  var next = dialog.querySelector(".lightbox-next");
+  var buttons = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-open"));
+  var index = 0;
+
+  function show(i) {
+    index = (i + buttons.length) % buttons.length;
+    var btn = buttons[index];
+    img.src = btn.getAttribute("data-full");
+    img.alt = btn.getAttribute("data-alt") || "";
+  }
+
+  buttons.forEach(function (btn, i) {
+    btn.addEventListener("click", function () {
+      show(i);
+      dialog.showModal();
+    });
+  });
+  prev.addEventListener("click", function () { show(index - 1); });
+  next.addEventListener("click", function () { show(index + 1); });
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+  });
 })();
 
 /* Bigfoot looks in from the edge, then ducks away. Desktop waits 20–40s
