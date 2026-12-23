@@ -34,13 +34,16 @@
   });
 })();
 
-/* Bigfoot looks in from the edge, then ducks away. Desktop waits 20–40s
-   the first time and 45–90s after that. Phones and touch screens wait
-   6–12s, then 30–60s. Four peeks at most. ?bigfoot=now only shortens the
-   first wait. Reduced motion still shows him, with a fade and no slide. */
+/* The Lodge Yeti looks in from the left or right edge, then ducks away.
+   Desktop waits 20–40s the first time and 45–90s after that. Phones and
+   touch screens wait 6–12s, then 30–60s. Four peeks at most. ?bigfoot=now
+   only shortens the first wait. Reduced motion still shows him, with a
+   fade and no slide. */
 (function () {
   var el = document.querySelector(".bf-peek");
   if (!el) return;
+  var img = el.querySelector("img");
+  if (!img) return;
 
   var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (calm) el.classList.add("bf-calm");
@@ -147,65 +150,54 @@
 
   function place() {
     var narrow = phone();
-    var off = narrow ? 0.18 : 0.32;
-    var h = el.offsetHeight || (narrow ? 110 : 124);
-    var w = el.offsetWidth || (narrow ? 93 : 104);
+    var h = el.offsetHeight || (narrow ? 166 : 204);
+    var w = el.offsetWidth || (narrow ? 96 : 118);
     var vh = window.innerHeight;
     var vw = window.innerWidth;
     var floor = Math.max(0, headerFloor() + 12);
     var ctas = ctaRects();
-    var edges = ["left", "right", "bottom"];
+    var edges = ["left", "right"];
     var choice = null;
     var attempt;
     for (attempt = 0; attempt < 12; attempt++) {
       var edge = edges[Math.floor(Math.random() * edges.length)];
       var topMax = Math.max(floor, vh - h - 12);
       var left = 0;
-      var top = floor;
+      var top = floor + Math.random() * (topMax - floor);
       var vis;
-      if (edge === "bottom") {
-        var leftMax = Math.max(8, vw - w - 8);
-        left = 8 + Math.random() * (leftMax - 8);
-        top = vh - h;
-        vis = { l: left, t: top + off * h, r: left + w, b: Math.min(vh, top + h) };
-      } else if (edge === "right") {
+      if (edge === "right") {
         left = vw - w;
-        top = floor + Math.random() * (topMax - floor);
-        vis = { l: left + off * w, t: top, r: Math.min(vw, left + off * w + w), b: top + h };
+        vis = { l: left, t: top, r: Math.min(vw, left + w), b: top + h };
       } else {
         edge = "left";
         left = 0;
-        top = floor + Math.random() * (topMax - floor);
-        vis = { l: 0, t: top, r: w - off * w, b: top + h };
+        vis = { l: 0, t: top, r: w, b: top + h };
       }
       if (vis.t < floor - 1) continue;
       if (!hits(vis, ctas)) {
-        choice = { edge: edge, left: left, top: top, off: off };
+        choice = { edge: edge, left: left, top: top };
         break;
       }
     }
     if (!choice) {
-      choice = { edge: "left", left: 0, top: Math.max(floor, vh * 0.55), off: off };
+      choice = { edge: "left", left: 0, top: Math.max(floor, vh * 0.55) };
     }
 
-    var pct = Math.round(choice.off * 100);
+    img.src = choice.edge === "right"
+      ? "/thelodge/images/yeti-peek-right.webp"
+      : "/thelodge/images/yeti-peek-left.webp";
+
     if (calm) {
-      if (choice.edge === "left") choice.left = -choice.off * w;
-      else if (choice.edge === "right") choice.left = choice.left + choice.off * w;
-      else choice.top = choice.top + choice.off * h;
       hideT = "none";
       showT = "none";
-    } else if (choice.edge === "bottom") {
-      hideT = "translate3d(0px, 115%, 0px) rotate(0deg)";
-      showT = "translate3d(0px, " + pct + "%, 0px) rotate(0deg)";
     } else if (choice.edge === "right") {
-      hideT = "translate3d(115%, 0px, 0px) rotate(7deg)";
-      showT = "translate3d(" + pct + "%, 0px, 0px) rotate(7deg)";
+      hideT = "translate3d(115%, 0px, 0px)";
+      showT = "translate3d(0px, 0px, 0px)";
     } else {
-      hideT = "translate3d(-115%, 0px, 0px) rotate(-7deg)";
-      showT = "translate3d(-" + pct + "%, 0px, 0px) rotate(-7deg)";
+      hideT = "translate3d(-115%, 0px, 0px)";
+      showT = "translate3d(0px, 0px, 0px)";
     }
-    el.style.setProperty("--bf-tilt", choice.edge === "right" ? "-7deg" : "7deg");
+    el.style.setProperty("--bf-tilt", choice.edge === "right" ? "-4deg" : "4deg");
     anchor = { left: choice.left, top: choice.top };
     el.style.right = "auto";
     el.style.bottom = "auto";
