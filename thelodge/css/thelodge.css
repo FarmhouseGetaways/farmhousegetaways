@@ -194,8 +194,11 @@ section { scroll-margin-top: 1rem; }
 .night-text p { color: rgba(243,234,215,.86); }
 .night-grid { display: grid; gap: 2rem; align-items: center; }
 .night .shot figcaption { color: rgba(243,234,215,.7); }
+.night-photo { width: 100%; max-width: 28rem; margin: 0 auto; }
+.night-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
 @media (min-width: 60rem) {
-  .night-grid { grid-template-columns: 1fr minmax(0, 22rem); gap: 3rem; }
+  .night-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 3rem; }
+  .night-photo { max-width: 28rem; margin: 0; }
 }
 
 /* ---------- Gallery ---------- */
@@ -206,6 +209,7 @@ section { scroll-margin-top: 1rem; }
 .gallery figure { min-width: 0; }
 .gallery-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .55rem; border: 5px solid var(--card); box-shadow: 0 .8rem 1.8rem rgba(27,38,32,.18); }
+.gallery-full img { aspect-ratio: 3 / 4; object-fit: contain; background: #121e18; }
 .gallery figcaption { margin-top: .45rem; font-family: var(--poster); font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 @media (min-width: 48rem) { .gallery { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 68rem) { .gallery { grid-template-columns: repeat(4, 1fr); } }
@@ -268,12 +272,9 @@ section { scroll-margin-top: 1rem; }
 .setting .shot img { width: 100%; border-radius: .6rem; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: 0 1.2rem 2.6rem rgba(0,0,0,.45); border: 6px solid var(--paper); }
 .setting .shot figcaption { margin-top: .6rem; font-family: var(--poster); font-weight: 600; font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,234,215,.7); }
 @media (min-width: 60rem) {
-  .setting-grid { grid-template-columns: .85fr 1.15fr; grid-template-rows: auto auto; column-gap: 3.5rem; row-gap: 2rem; }
-  .setting-text { grid-row: 1 / 3; align-self: center; }
-  .shot-wide { grid-column: 2; grid-row: 1; }
-  .shot-small { grid-column: 2; grid-row: 2; width: 58%; justify-self: end; margin-top: -3.2rem; position: relative; }
-  .shot-wide figcaption { max-width: 38%; }
-  .shot-small img { transform: rotate(1.5deg); }
+  .setting-grid { grid-template-columns: .85fr 1.15fr; column-gap: 3.5rem; row-gap: 2rem; align-items: center; }
+  .setting-text { align-self: center; }
+  .shot-wide { grid-column: 2; }
 }
 
 /* ---------- Stay ---------- */
@@ -300,29 +301,27 @@ section { scroll-margin-top: 1rem; }
 .copy { margin-top: 2.5rem; font-size: .8rem; opacity: .6; }
 @media (min-width: 48rem) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
 
-/* Bigfoot peeks in from an edge. The slide transform is set from the
-   script as a plain translate, not a CSS variable: Safari drops the
-   transition when var() sits inside translate3d. Reduced motion keeps
-   him, and only fades his opacity. */
+/* The Lodge Yeti peeks in from the left or right edge. The slide
+   transform is set from the script as a plain translate, not a CSS
+   variable: Safari drops the transition when var() sits inside
+   translate3d. Reduced motion keeps him, and only fades his opacity. */
 .bf-peek {
   position: fixed;
   z-index: 30;
   left: -40vw;
   top: 70vh;
-  width: 93px;
-  height: 110px;
+  width: 96px;
+  height: 166px;
   margin: 0;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-120%, 0, 0);
 }
-.bf-peek .bf-tilt { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 72%; pointer-events: none; }
+.bf-peek .bf-tilt { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center bottom; pointer-events: none; }
 .bf-peek.bf-in .bf-tilt { pointer-events: auto; }
-.bf-lid { transform-box: fill-box; transform-origin: center top; transform: scaleY(0.06); }
 .bf-peek.bf-go { transition: transform .6s cubic-bezier(.22,.7,.2,1), opacity .45s ease; }
 .bf-peek.bf-in { opacity: 1; }
 .bf-peek.bf-hold .bf-tilt { animation: bf-tilt 1.7s ease-in-out; }
-.bf-peek.bf-hold .bf-lid { animation: bf-blink .42s ease .45s 1; }
 .bf-peek.bf-out {
   opacity: 0;
   transition-duration: .5s, .4s;
@@ -332,16 +331,11 @@ section { scroll-margin-top: 1rem; }
 .bf-peek.bf-calm.bf-go,
 .bf-peek.bf-calm.bf-out,
 .bf-peek.bf-calm.bf-fast.bf-out { transition: opacity .4s ease; }
-.bf-peek.bf-calm.bf-hold .bf-tilt,
-.bf-peek.bf-calm.bf-hold .bf-lid { animation: none; }
+.bf-peek.bf-calm.bf-hold .bf-tilt { animation: none; }
 @keyframes bf-tilt {
   0%, 100% { transform: rotate(0deg); }
   45% { transform: rotate(var(--bf-tilt, 6deg)); }
 }
-@keyframes bf-blink {
-  0%, 100% { transform: scaleY(0.06); }
-  42%, 58% { transform: scaleY(1); }
-}
 @media (min-width: 48rem) {
-  .bf-peek { width: 104px; height: 124px; }
+  .bf-peek { width: 118px; height: 204px; }
 }
