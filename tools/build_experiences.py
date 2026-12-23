@@ -20,7 +20,7 @@ SITES = {
         ("Mini Barn Market", "https://minibarnmarket.com/", "https://minibarnmarket.com/images/og-mbm-card-v2.jpg", "Our honor-system farm stand at the back gate, open Sunup to Sundown."),
     ],
     "Mountain Retreat": [
-        ("The Lodge", f"{G}/thelodge/", "/thelodge/images/lodge/xp-lodge-card.jpg", "Our lodge cabin-style farm stand at Mountain Retreat. Step inside to another world, with warm cabin lights, three windows that show changing mountain scenes, a friendly white Yeti, and shelves of baked goods, snacks, gifts, and cold drinks."),
+        ("The Lodge", f"{G}/thelodge/", "/thelodge/images/lodge/xp-lodge-card.jpg", "Our lodge cabin-style farm stand at Mountain Retreat. Step inside to another world, with warm cabin lights, three magical windows that show changing mountain scenes, a friendly white Yeti, and shelves of baked goods, snacks, gifts, and cold drinks."),
         ("Boulder Oak Arcade", f"{G}/arcade/", f"{G}/arcade/images/og-arcade-card.jpg", "An arcade you can sit down in."),
         ("Boulder Oak Disc Golf", "https://boulderoakdiscgolf.com/", "https://boulderoakdiscgolf.com/images/og.png", "Our own three-hole course, with a leaderboard for your whole group."),
         ("Hillside Horseshoes", f"{G}/horseshoes/", f"{G}/horseshoes/images/og-horseshoes-card.jpg", "A regulation pit across the stream, with its own scoring system."),
