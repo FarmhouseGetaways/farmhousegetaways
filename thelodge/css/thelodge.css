@@ -268,6 +268,7 @@ section { scroll-margin-top: 1rem; }
 .setting-text p { color: rgba(243,234,215,.85); }
 .quote { margin: 1.6rem 0 1.4rem; padding: 0 0 0 1.2rem; border-left: 4px solid var(--amber); }
 .quote p { font-family: var(--brush); font-size: clamp(1.45rem, 3.6vw, 1.85rem); line-height: 1.25; color: var(--amber-soft) !important; margin: 0; }
+.quote-welcome { margin: 1.2rem 0 0; }
 .elev { width: 7.5rem; height: auto; display: block; }
 
 /* ---------- Stay ---------- */
@@ -306,29 +307,38 @@ section { scroll-margin-top: 1rem; }
 .copy { margin-top: 2.5rem; font-size: .8rem; opacity: .6; }
 @media (min-width: 48rem) { .foot-grid { grid-template-columns: 2fr 1fr 1fr; } }
 
-/* The Lodge Yeti peeks in from the left or right edge. The slide
-   transform is set from the script as a plain translate, not a CSS
-   variable: Safari drops the transition when var() sits inside
-   translate3d. Reduced motion keeps him, and only fades his opacity. */
+/* A rare peek from the left or right edge. Smaller and dimmer than
+   before, so it stays easy to miss. Clicking it opens the wave.
+   The slide transform is set from the script as a plain translate,
+   not a CSS variable: Safari drops the transition when var() sits
+   inside translate3d. Reduced motion keeps the peek, and only fades
+   opacity. */
 .bf-peek {
   position: fixed;
   z-index: 30;
   left: -40vw;
   top: 70vh;
-  width: 96px;
-  height: 166px;
+  width: 68px;
+  height: 118px;
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-120%, 0, 0);
+  cursor: pointer;
 }
-.bf-peek .bf-tilt { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center bottom; pointer-events: none; }
+.bf-peek[hidden] { display: none; }
+.bf-peek .bf-tilt { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center bottom; pointer-events: none; filter: brightness(.86); }
+.bf-peek.bf-in { pointer-events: auto; }
 .bf-peek.bf-in .bf-tilt { pointer-events: auto; }
 .bf-peek.bf-go { transition: transform .6s cubic-bezier(.22,.7,.2,1), opacity .45s ease; }
-.bf-peek.bf-in { opacity: 1; }
+.bf-peek.bf-in { opacity: .78; }
 .bf-peek.bf-hold .bf-tilt { animation: bf-tilt 1.7s ease-in-out; }
 .bf-peek.bf-out {
   opacity: 0;
+  pointer-events: none;
   transition-duration: .5s, .4s;
 }
 .bf-peek.bf-out .bf-tilt { pointer-events: none; }
@@ -337,10 +347,64 @@ section { scroll-margin-top: 1rem; }
 .bf-peek.bf-calm.bf-out,
 .bf-peek.bf-calm.bf-fast.bf-out { transition: opacity .4s ease; }
 .bf-peek.bf-calm.bf-hold .bf-tilt { animation: none; }
+.bf-peek:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 @keyframes bf-tilt {
   0%, 100% { transform: rotate(0deg); }
   45% { transform: rotate(var(--bf-tilt, 6deg)); }
 }
 @media (min-width: 48rem) {
-  .bf-peek { width: 118px; height: 204px; }
+  .bf-peek { width: 82px; height: 142px; }
+}
+
+.yeti-wave {
+  width: min(92vw, 26rem);
+  max-width: 92vw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+}
+.yeti-wave::backdrop { background: rgba(8,12,10,.86); }
+.yeti-wave-window {
+  background: #121e18;
+  border: 10px solid #c4a574;
+  box-shadow: 0 0 0 3px #6e3519, 0 1.6rem 3rem rgba(0,0,0,.55);
+  border-radius: .35rem;
+  overflow: hidden;
+  text-align: center;
+}
+.yeti-wave-kicker {
+  margin: 0;
+  padding: .7rem 1rem .2rem;
+  font-family: var(--poster);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: .78rem;
+  color: var(--amber-soft);
+}
+.yeti-wave-video,
+.yeti-wave-still {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 34rem);
+  object-fit: contain;
+  background: #121e18;
+}
+.yeti-wave-still[hidden],
+.yeti-wave-video[hidden] { display: none; }
+.yeti-wave form { margin: 0; padding: .7rem 1rem 1rem; }
+.yeti-wave-close {
+  font-family: var(--poster);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: var(--amber);
+  color: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  min-height: 2.4rem;
+  padding: .4rem 1.1rem;
+  cursor: pointer;
 }

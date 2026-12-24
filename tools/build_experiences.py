@@ -20,7 +20,7 @@ SITES = {
         ("Mini Barn Market", "https://minibarnmarket.com/", "https://minibarnmarket.com/images/og-mbm-card-v2.jpg", "Our honor-system farm stand at the back gate, open Sunup to Sundown."),
     ],
     "Mountain Retreat": [
-        ("The Lodge", f"{G}/thelodge/", "/thelodge/images/lodge/xp-lodge-card.jpg", "A miniature general store at Mountain Retreat. Step inside to another world, with a mysterious Yeti theme, Yeti and Bigfoot plushies, three magical windows, beautiful high-fidelity music, easy self-serve checkout, and shelves of baked goods, snacks, gifts, and cold drinks."),
+        ("The Lodge", f"{G}/thelodge/", "/thelodge/images/lodge/xp-lodge-card.jpg", "A lodge-style farm stand at Mountain Retreat. Open 10 AM to 5 PM, seven days a week. Warm, quiet, and stocked for a day away from home."),
         ("Boulder Oak Arcade", f"{G}/arcade/", f"{G}/arcade/images/og-arcade-card.jpg", "An arcade you can sit down in."),
         ("Boulder Oak Disc Golf", "https://boulderoakdiscgolf.com/", "https://boulderoakdiscgolf.com/images/og.png", "Our own three-hole course, with a leaderboard for your whole group."),
         ("Hillside Horseshoes", f"{G}/horseshoes/", f"{G}/horseshoes/images/og-horseshoes-card.jpg", "A regulation pit across the stream, with its own scoring system."),
@@ -32,7 +32,7 @@ SITES = {
 def card(name, url, img, line):
     ext = "" if url.startswith(G) else ' target="_blank" rel="noopener"'
     shown = re.sub(r"^https://", "", url).rstrip("/")
-    alt = "Inside The Lodge, with stocked shelves and a snowy mountain window" if name == "The Lodge" else f"The top of the {name} page"
+    alt = "The back wall inside The Lodge, with stocked shelves on both sides" if name == "The Lodge" else f"The top of the {name} page"
     return f'''        <li class="xp-card">
           <a class="xp-img" href="{url}"{ext} aria-label="{name}"><img src="{img}" width="1200" height="630" loading="lazy" decoding="async" alt="{alt}"></a>
           <div class="xp-body">
