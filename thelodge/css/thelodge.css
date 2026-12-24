@@ -144,9 +144,8 @@ section { scroll-margin-top: 1rem; }
   .mosaic { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 68rem) {
-  .mosaic { grid-template-columns: 1fr 1fr 1.2fr; }
-  .mosaic .shot:nth-child(3),
-  .mosaic .shot:nth-child(4) { grid-column: span 1; }
+  .mosaic { grid-template-columns: 1fr 1fr 1fr; }
+  .mosaic .shot:nth-child(-n+3) img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
 }
 
 /* ---------- Inside ---------- */
