@@ -133,6 +133,7 @@ section { scroll-margin-top: 1rem; }
 .shot-tall img { aspect-ratio: 3 / 4; }
 .shot-portrait img { aspect-ratio: 3 / 4; }
 .shot:not(.shot-tall):not(.shot-portrait):not(.shot-wide):not(.shot-small) img { aspect-ratio: 4 / 3; }
+.shot-wide img { aspect-ratio: 16 / 9; object-fit: cover; }
 
 /* ---------- Interactive mountain windows ---------- */
 .windows { background: var(--pine); color: var(--paper); padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 8vw, 6rem); }
@@ -204,14 +205,25 @@ section { scroll-margin-top: 1rem; }
 .gallery-band { padding: clamp(3.5rem, 8vw, 6rem) 0; background:
   radial-gradient(50rem 22rem at 15% 0%, rgba(156,79,42,.08), transparent 70%), var(--paper); }
 .gallery-band h2 { color: var(--pine); }
-.gallery { display: grid; gap: 1.1rem; grid-template-columns: 1fr 1fr; }
+.gallery { display: grid; gap: 1.1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery figure { min-width: 0; }
 .gallery-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .55rem; border: 5px solid var(--card); box-shadow: 0 .8rem 1.8rem rgba(27,38,32,.18); }
 .gallery-full img { aspect-ratio: 3 / 4; object-fit: contain; background: #121e18; }
+.gallery-cover { grid-column: 1 / -1; display: grid; grid-template-rows: 1fr auto; }
+.gallery-cover .gallery-open { display: flex; align-items: flex-end; }
+.gallery-cover img { aspect-ratio: auto; height: auto; object-fit: contain; background: transparent; }
 .gallery figcaption { margin-top: .45rem; font-family: var(--poster); font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-@media (min-width: 48rem) { .gallery { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 68rem) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 48rem) {
+  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gallery figure { grid-column: span 2; }
+  .gallery .gallery-cover { grid-column: span 2; }
+}
+@media (min-width: 68rem) {
+  .gallery { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .gallery figure { grid-column: span 3; }
+  .gallery .gallery-cover { grid-column: span 4; }
+}
 
 .lightbox { width: min(96vw, 64rem); max-width: 96vw; max-height: 94vh; padding: 0; border: 0; background: #0d1410; color: var(--paper); }
 .lightbox::backdrop { background: rgba(8,12,10,.82); }
