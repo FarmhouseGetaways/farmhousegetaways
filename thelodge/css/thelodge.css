@@ -268,6 +268,25 @@ section { scroll-margin-top: 1rem; }
 .quote { margin: 1.6rem 0 1.4rem; padding: 0 0 0 1.2rem; border-left: 4px solid var(--amber); }
 .quote p { font-family: var(--brush); font-size: clamp(1.45rem, 3.6vw, 1.85rem); line-height: 1.25; color: var(--amber-soft) !important; margin: 0; }
 .quote-welcome { margin: 1.2rem 0 0; }
+.quote-link {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 213, 138, 0.32);
+}
+.welcome-text a.quote-link { color: inherit; }
+@media (hover: hover) {
+  .welcome-text a.quote-link:hover {
+    color: var(--amber);
+    text-decoration-color: var(--amber);
+  }
+}
+.welcome-text a.quote-link:focus-visible {
+  color: var(--amber);
+  text-decoration-color: var(--amber);
+}
 .elev { width: 7.5rem; height: auto; display: block; }
 
 /* ---------- Stay ---------- */
