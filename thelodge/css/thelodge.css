@@ -142,11 +142,8 @@ section { scroll-margin-top: 1rem; }
 .windows .shot figcaption { color: rgba(243,234,215,.7); }
 .mosaic { display: grid; gap: 1.2rem; }
 @media (min-width: 48rem) {
-  .mosaic { grid-template-columns: 1fr 1fr; }
-}
-@media (min-width: 68rem) {
   .mosaic { grid-template-columns: 1fr 1fr 1fr; }
-  .mosaic .shot:nth-child(-n+3) img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .mosaic .shot img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
 }
 
 /* ---------- Inside ---------- */
@@ -221,7 +218,7 @@ section { scroll-margin-top: 1rem; }
 }
 @media (min-width: 68rem) {
   .gallery { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .gallery figure { grid-column: span 3; }
+  .gallery figure { grid-column: span 4; }
   .gallery .gallery-cover { grid-column: span 4; }
 }
 
