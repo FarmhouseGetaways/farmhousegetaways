@@ -396,12 +396,45 @@ comparison boards, two form `max` attributes, the enquiry dropdowns, and
 - **14 beds** once the loft swaps in for the tiny home — it is 800 sq ft and
   carries three more beds than the tiny home does.
 
-The site says **eleven** today. The owners will say when the swap happens; that
-is the moment it becomes fourteen, and it is the only figure that moves — seven
-bedrooms, 4.5 bathrooms and sleeps 20 hold across both.
+The numbers board on Red Barn Ranch still says **10** beds. A sentence that
+said eleven, including three fold-outs, used to sit in the property-page prose.
+It came off when the main-house floor plan went up beside a room-by-room list,
+because that drawing shows nine sleeping spots in bedrooms 1–6 and does not
+draw the seventh bedroom. Seven bedrooms, 4.5 bathrooms and sleeps 20 were not
+changed. Do not invent a new total from the plan. The owners will say when the
+bed count moves, and that is still the moment the published figure becomes
+fourteen.
 
 "Up to fourteen adults with children filling out the rest" still holds at a
 capacity of twenty and does not need touching.
+
+### Room by room — `data/bedrooms.js`
+
+Both property pages draw their bedroom sections from `data/bedrooms.js`.
+Edit that file, then run `node tools/render-bedrooms.mjs`. The marked blocks
+in `red-barn-ranch.html` and `mountain-retreat.html` are replaced wholesale.
+`/data/*` is forced to 404, same as `/tools/*`.
+
+Red Barn Ranch bedrooms 1–6 follow the guest floor plan
+(`images/rbr-floorplan-1600.png`, with a larger `rbr-floorplan-2800.png`).
+Bedroom 1 is the Primary: king, en suite (soaking tub and walk-in shower,
+already photographed), walk-in closet. Bedrooms 2–4 are queens. Bedroom 5 is
+a queen and a queen sofa bed, with a Jack and Jill bath. Bedroom 6 is two
+full beds and a single sofa bed. A half bath and a full hall bathroom are
+called out beside the rooms, not as bedrooms. The seventh bedroom stays
+unnamed and has no card.
+
+Photos are attached only when the file is clearly that room. The Primary is
+the only one. The older names — Library, White Room, Pink Peacock, Floral
+Peacock, Adventure Room — stay on the gallery captions and are not numbered
+onto the plan. The old list had a full bed in the Library; the plan has a
+queen in bedroom 2, so those names are not safe to assign.
+
+Mountain Retreat has bedroom cards 1–4 and an empty floor-plan frame. `beds`
+and `bath` are blank on purpose. Fill them from the owner's drawing when it
+arrives. Do not guess a bed type, and do not copy the Sleeping board into the
+cards. That board is the older published list and is not generated from the
+data file.
 
 ## Redirects — do not delete
 
