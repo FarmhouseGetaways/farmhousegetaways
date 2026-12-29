@@ -34,18 +34,24 @@
   });
 })();
 
-/* Bigfoot looks in from the edge, then ducks away. Desktop waits 20–40s
-   the first time and 45–90s after that. Phones and touch screens wait
-   6–12s, then 30–60s. Four peeks at most. ?bigfoot=now only shortens the
-   first wait. Reduced motion still shows him, with a fade and no slide. */
+/* A rare peek from the left or right edge, then it ducks away.
+   Desktop waits 35–60s the first time. Phones wait 18–30s. After that,
+   both wait 90–180s. Two peeks at most. Clicking the peek opens the
+   wave. ?bigfoot=now only shortens the first wait. ?yeti=wave opens
+   the wave for checking. Reduced motion still shows the peek, with a
+   fade and no slide, and the wave uses a still frame. */
 (function () {
   var el = document.querySelector(".bf-peek");
   if (!el) return;
+  var img = el.querySelector("img");
+  if (!img) return;
 
   var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (calm) el.classList.add("bf-calm");
 
-  var MAX = 4;
+  var MAX = 2;
+  var wave = document.getElementById("yeti-wave");
+  var waveOpen = false;
   var count = 0;
   var waitTimer = null;
   var phaseTimer = null;
@@ -68,7 +74,7 @@
   }
 
   function laterDelay() {
-    return phone() ? rand(30000, 60000) : rand(45000, 90000);
+    return rand(90000, 180000);
   }
 
   function clearWait() {
@@ -147,65 +153,54 @@
 
   function place() {
     var narrow = phone();
-    var off = narrow ? 0.18 : 0.32;
-    var h = el.offsetHeight || (narrow ? 110 : 124);
-    var w = el.offsetWidth || (narrow ? 93 : 104);
+    var h = el.offsetHeight || (narrow ? 118 : 142);
+    var w = el.offsetWidth || (narrow ? 68 : 82);
     var vh = window.innerHeight;
     var vw = window.innerWidth;
     var floor = Math.max(0, headerFloor() + 12);
     var ctas = ctaRects();
-    var edges = ["left", "right", "bottom"];
+    var edges = ["left", "right"];
     var choice = null;
     var attempt;
     for (attempt = 0; attempt < 12; attempt++) {
       var edge = edges[Math.floor(Math.random() * edges.length)];
       var topMax = Math.max(floor, vh - h - 12);
       var left = 0;
-      var top = floor;
+      var top = floor + Math.random() * (topMax - floor);
       var vis;
-      if (edge === "bottom") {
-        var leftMax = Math.max(8, vw - w - 8);
-        left = 8 + Math.random() * (leftMax - 8);
-        top = vh - h;
-        vis = { l: left, t: top + off * h, r: left + w, b: Math.min(vh, top + h) };
-      } else if (edge === "right") {
+      if (edge === "right") {
         left = vw - w;
-        top = floor + Math.random() * (topMax - floor);
-        vis = { l: left + off * w, t: top, r: Math.min(vw, left + off * w + w), b: top + h };
+        vis = { l: left, t: top, r: Math.min(vw, left + w), b: top + h };
       } else {
         edge = "left";
         left = 0;
-        top = floor + Math.random() * (topMax - floor);
-        vis = { l: 0, t: top, r: w - off * w, b: top + h };
+        vis = { l: 0, t: top, r: w, b: top + h };
       }
       if (vis.t < floor - 1) continue;
       if (!hits(vis, ctas)) {
-        choice = { edge: edge, left: left, top: top, off: off };
+        choice = { edge: edge, left: left, top: top };
         break;
       }
     }
     if (!choice) {
-      choice = { edge: "left", left: 0, top: Math.max(floor, vh * 0.55), off: off };
+      choice = { edge: "left", left: 0, top: Math.max(floor, vh * 0.55) };
     }
 
-    var pct = Math.round(choice.off * 100);
+    img.src = choice.edge === "right"
+      ? "/thelodge/images/yeti-peek-right.webp"
+      : "/thelodge/images/yeti-peek-left.webp";
+
     if (calm) {
-      if (choice.edge === "left") choice.left = -choice.off * w;
-      else if (choice.edge === "right") choice.left = choice.left + choice.off * w;
-      else choice.top = choice.top + choice.off * h;
       hideT = "none";
       showT = "none";
-    } else if (choice.edge === "bottom") {
-      hideT = "translate3d(0px, 115%, 0px) rotate(0deg)";
-      showT = "translate3d(0px, " + pct + "%, 0px) rotate(0deg)";
     } else if (choice.edge === "right") {
-      hideT = "translate3d(115%, 0px, 0px) rotate(7deg)";
-      showT = "translate3d(" + pct + "%, 0px, 0px) rotate(7deg)";
+      hideT = "translate3d(115%, 0px, 0px)";
+      showT = "translate3d(0px, 0px, 0px)";
     } else {
-      hideT = "translate3d(-115%, 0px, 0px) rotate(-7deg)";
-      showT = "translate3d(-" + pct + "%, 0px, 0px) rotate(-7deg)";
+      hideT = "translate3d(-115%, 0px, 0px)";
+      showT = "translate3d(0px, 0px, 0px)";
     }
-    el.style.setProperty("--bf-tilt", choice.edge === "right" ? "-7deg" : "7deg");
+    el.style.setProperty("--bf-tilt", choice.edge === "right" ? "-4deg" : "4deg");
     anchor = { left: choice.left, top: choice.top };
     el.style.right = "auto";
     el.style.bottom = "auto";
@@ -223,9 +218,10 @@
   function startPeek() {
     waitTimer = null;
     remaining = 0;
-    if (paused || showing || count >= MAX) return;
+    if (paused || showing || count >= MAX || waveOpen) return;
     count += 1;
     showing = true;
+    el.hidden = false;
     el.classList.remove("bf-go", "bf-in", "bf-hold", "bf-out", "bf-fast");
     place();
     el.style.transition = "none";
@@ -241,7 +237,7 @@
     clearPhase();
     phaseTimer = setTimeout(function () {
       if (!calm) el.classList.add("bf-hold");
-      phaseTimer = setTimeout(function () { duck(false); }, rand(1500, 2500));
+      phaseTimer = setTimeout(function () { duck(false); }, rand(4200, 6200));
     }, calm ? 400 : 600);
   }
 
@@ -258,14 +254,58 @@
       el.classList.remove("bf-go", "bf-in", "bf-hold", "bf-out", "bf-fast");
       el.style.transition = "none";
       el.style.transform = hideT;
-      if (!paused && count < MAX) arm(laterDelay());
+      el.hidden = true;
+      if (!paused && count < MAX && !waveOpen) arm(laterDelay());
     }, fast ? 200 : (calm ? 400 : 500));
   }
 
-  el.addEventListener("pointerdown", function () {
+  function stopWave() {
+    if (!wave) return;
+    var video = wave.querySelector("video");
+    if (video) {
+      video.pause();
+      try { video.currentTime = 0; } catch (err) {}
+    }
+  }
+
+  function openWave() {
+    if (!wave || typeof wave.showModal !== "function") return;
+    waveOpen = true;
+    if (showing) duck(true);
+    var video = wave.querySelector("video");
+    var still = wave.querySelector(".yeti-wave-still");
+    if (calm) {
+      if (video) video.hidden = true;
+      if (still) still.hidden = false;
+    } else {
+      if (still) still.hidden = true;
+      if (video) {
+        video.hidden = false;
+        video.muted = true;
+        var play = video.play();
+        if (play && typeof play.catch === "function") play.catch(function () {});
+      }
+    }
+    wave.showModal();
+  }
+
+  function closeWave() {
+    waveOpen = false;
+    stopWave();
+    if (!paused && count < MAX) arm(laterDelay());
+  }
+
+  el.addEventListener("click", function () {
     if (!showing || !el.classList.contains("bf-in")) return;
-    duck(true);
+    openWave();
   });
+
+  if (wave) {
+    wave.addEventListener("click", function (e) {
+      if (e.target === wave) wave.close();
+    });
+    wave.addEventListener("close", closeWave);
+  }
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
@@ -283,5 +323,8 @@
   });
 
   var now = /(?:\?|&)bigfoot=now(?:&|$)/.test(location.search);
-  arm(now ? 400 : (phone() ? rand(6000, 12000) : rand(20000, 40000)));
+  var waveNow = /(?:\?|&)yeti=wave(?:&|$)/.test(location.search);
+  el.hidden = true;
+  if (waveNow) openWave();
+  else arm(now ? 400 : (phone() ? rand(18000, 30000) : rand(35000, 60000)));
 })();
